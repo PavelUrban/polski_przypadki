@@ -406,6 +406,406 @@ const exercises = [
     explanation:
       'После na нужен miejscownik множественного числа. Ciekawe становится ciekawych, а przedmieścia - przedmieściach.',
   },
+  {
+    lead: 'Myślimy o',
+    cue: 'nowy / samochód',
+    preposition: 'o',
+    answer: 'nowym samochodzie',
+    explanation:
+      'После o нужен miejscownik. Samochód - мужской род: nowy получает окончание -ym, а samochód меняется на samochodzie.',
+  },
+  {
+    lead: 'Mówimy o',
+    cue: 'ciekawa / książka',
+    preposition: 'o',
+    answer: 'ciekawej książce',
+    explanation:
+      'После o нужен miejscownik. Książka - женский род: ciekawa становится ciekawej, а książka меняется на książce.',
+  },
+  {
+    lead: 'Oni rozmawiają o',
+    cue: 'stary / film',
+    preposition: 'o',
+    answer: 'starym filmie',
+    explanation:
+      'После o нужен miejscownik. Film - мужской род: stary получает окончание -ym, а film меняется на filmie.',
+  },
+  {
+    lead: 'Marzę o',
+    cue: 'własny / pokój',
+    preposition: 'o',
+    answer: 'własnym pokoju',
+    explanation:
+      'После o нужен miejscownik. Pokój - мужской род: własny становится własnym, а pokój имеет форму pokoju.',
+  },
+  {
+    lead: 'Opowiadam o',
+    cue: 'miła / dziewczyna',
+    preposition: 'o',
+    answer: 'miłej dziewczynie',
+    explanation:
+      'После o нужен miejscownik. Dziewczyna - женский род: miła становится miłej, а dziewczyna меняется на dziewczynie.',
+  },
+  {
+    lead: 'Słuchamy o',
+    cue: 'ważne / wydarzenie',
+    preposition: 'o',
+    answer: 'ważnym wydarzeniu',
+    explanation:
+      'После o нужен miejscownik. Wydarzenie - средний род: ważne становится ważnym, а wydarzenie меняется на wydarzeniu.',
+  },
+  {
+    lead: 'Piszemy o',
+    cue: 'znany / piosenkarz',
+    preposition: 'o',
+    answer: 'znanym piosenkarzu',
+    explanation:
+      'После o нужен miejscownik. Piosenkarz - мужской род: znany получает -ym, а piosenkarz меняется на piosenkarzu.',
+  },
+  {
+    lead: 'Ona myśli o',
+    cue: 'biały / kot',
+    preposition: 'o',
+    answer: 'białym kocie',
+    explanation:
+      'После o нужен miejscownik. Kot - мужской род: biały становится białym, а kot меняется на kocie.',
+  },
+  {
+    lead: 'Dzieci mówią o',
+    cue: 'nowy / zabawka',
+    preposition: 'o',
+    answer: 'nowej zabawce',
+    explanation:
+      'После o нужен miejscownik. Zabawka - женский род: nowy становится nowej, а zabawka меняется на zabawce.',
+  },
+  {
+    lead: 'Jestem w',
+    cue: 'duży / dom',
+    preposition: 'w',
+    answer: 'dużym domu',
+    explanation:
+      'После w нужен miejscownik. Dom имеет форму domu, а duży в мужском роде получает окончание -ym.',
+  },
+  {
+    lead: 'Mieszkam w',
+    cue: 'małe / miasto',
+    preposition: 'w',
+    answer: 'małym mieście',
+    explanation:
+      'После w нужен miejscownik. Miasto - средний род: małe становится małym, а miasto меняется на mieście.',
+  },
+  {
+    lead: 'On jest w',
+    cue: 'stary / park',
+    preposition: 'w',
+    answer: 'starym parku',
+    explanation:
+      'После w нужен miejscownik. Park - мужской род: stary получает -ym, а park меняется на parku.',
+  },
+  {
+    lead: 'Książka jest w',
+    cue: 'szkolna / torba',
+    preposition: 'w',
+    answer: 'szkolnej torbie',
+    explanation:
+      'После w нужен miejscownik. Torba - женский род: szkolna становится szkolnej, а torba меняется на torbie.',
+  },
+  {
+    lead: 'Siedzę w',
+    cue: 'wygodne / krzesło',
+    preposition: 'w',
+    answer: 'wygodnym krześle',
+    explanation:
+      'После w нужен miejscownik. Krzesło - средний род: wygodne становится wygodnym, а krzesło меняется на krześle.',
+  },
+  {
+    lead: 'Pływam w',
+    cue: 'ciepła / woda',
+    preposition: 'w',
+    answer: 'ciepłej wodzie',
+    explanation:
+      'После w нужен miejscownik. Woda - женский род: ciepła становится ciepłej, а woda меняется на wodzie.',
+  },
+  {
+    lead: 'Ona pracuje w',
+    cue: 'nowoczesny / biuro',
+    preposition: 'w',
+    answer: 'nowoczesnym biurze',
+    explanation:
+      'После w нужен miejscownik. Biuro - средний род: nowoczesny становится nowoczesnym, а biuro меняется на biurze.',
+  },
+  {
+    lead: 'Znajduję się w',
+    cue: 'piękne / miejsce',
+    preposition: 'w',
+    answer: 'pięknym miejscu',
+    explanation:
+      'После w нужен miejscownik. Miejsce - средний род: piękne становится pięknym, а miejsce меняется на miejscu.',
+  },
+  {
+    lead: 'Jestem na',
+    cue: 'wysoka / góra',
+    preposition: 'na',
+    answer: 'wysokiej górze',
+    explanation:
+      'После na нужен miejscownik. Góra - женский род: wysoka становится wysokiej, а góra меняется на górze.',
+  },
+  {
+    lead: 'Leżę na',
+    cue: 'miękka / kanapa',
+    preposition: 'na',
+    answer: 'miękkiej kanapie',
+    explanation:
+      'После na нужен miejscownik. Kanapa - женский род: miękka становится miękkiej, а kanapa меняется на kanapie.',
+  },
+  {
+    lead: 'Obraz wisi na',
+    cue: 'biała / ściana',
+    preposition: 'na',
+    answer: 'białej ścianie',
+    explanation:
+      'После na нужен miejscownik. Ściana - женский род: biała становится białej, а ściana меняется на ścianie.',
+  },
+  {
+    lead: 'Spotykamy się na',
+    cue: 'główny / ulica',
+    preposition: 'na',
+    answer: 'głównej ulicy',
+    explanation:
+      'После na нужен miejscownik. Ulica - женский род: główny становится głównej, а ulica меняется на ulicy.',
+  },
+  {
+    lead: 'On mieszka na',
+    cue: 'polska / wieś',
+    preposition: 'na',
+    answer: 'polskiej wsi',
+    explanation:
+      'После na нужен miejscownik. Wieś - женский род с особой формой wsi, поэтому: na polskiej wsi.',
+  },
+  {
+    lead: 'Kwiaty stoją na',
+    cue: 'drewniane / okno',
+    preposition: 'na',
+    answer: 'drewnianym oknie',
+    explanation:
+      'После na нужен miejscownik. Okno - средний род: drewniane становится drewnianym, а okno меняется на oknie.',
+  },
+  {
+    lead: 'Jestem na',
+    cue: 'ciekawy / wykład',
+    preposition: 'na',
+    answer: 'ciekawym wykładzie',
+    explanation:
+      'После na нужен miejscownik. Wykład - мужской род: ciekawy получает -ym, а wykład меняется на wykładzie.',
+  },
+  {
+    lead: 'Ona czeka na',
+    cue: 'autobusowy / przystanek',
+    preposition: 'na',
+    answer: 'autobusowym przystanku',
+    explanation:
+      'В этом упражнении chodzi o miejsce: czeka na przystanku, поэтому нужен miejscownik. Autobusowy становится autobusowym, а przystanek - przystanku.',
+  },
+  {
+    lead: 'Przy',
+    cue: 'stary / dom',
+    preposition: 'przy',
+    answer: 'starym domu',
+    explanation:
+      'После przy нужен miejscownik. Dom имеет форму domu, а stary в мужском роде получает окончание -ym.',
+  },
+  {
+    lead: 'Siedzę przy',
+    cue: 'duże / okno',
+    preposition: 'przy',
+    answer: 'dużym oknie',
+    explanation:
+      'После przy нужен miejscownik. Okno - средний род: duże становится dużym, а okno меняется на oknie.',
+  },
+  {
+    lead: 'On śpi przy',
+    cue: 'otwarty / ogień',
+    preposition: 'przy',
+    answer: 'otwartym ogniu',
+    explanation:
+      'После przy нужен miejscownik. Ogień - мужской род: otwarty становится otwartym, а ogień меняется на ogniu.',
+  },
+  {
+    lead: 'Przy',
+    cue: 'główna / droga',
+    preposition: 'przy',
+    answer: 'głównej drodze',
+    explanation:
+      'После przy нужен miejscownik. Droga - женский род: główna становится głównej, а droga меняется на drodze.',
+  },
+  {
+    lead: 'Po',
+    cue: 'ten sam / chodnik',
+    preposition: 'po',
+    answer: 'tym samym chodniku',
+    explanation:
+      'После po нужен miejscownik. Ten sam меняется на tym samym, а chodnik - на chodniku.',
+  },
+  {
+    lead: 'Po',
+    cue: 'piękny / las',
+    preposition: 'po',
+    answer: 'pięknym lesie',
+    explanation:
+      'После po нужен miejscownik. Las - мужской род: piękny становится pięknym, а las меняется на lesie.',
+  },
+  {
+    lead: 'Po',
+    cue: 'spokojne / jezioro',
+    preposition: 'po',
+    answer: 'spokojnym jeziorze',
+    explanation:
+      'После po нужен miejscownik. Jezioro - средний род: spokojne становится spokojnym, а jezioro меняется на jeziorze.',
+  },
+  {
+    lead: 'O',
+    cue: 'twój / sekret',
+    preposition: 'o',
+    answer: 'twoim sekrecie',
+    explanation:
+      'После o нужен miejscownik. Twój меняется на twoim, а sekret - на sekrecie.',
+  },
+  {
+    lead: 'W',
+    cue: 'ten / pokój',
+    preposition: 'w',
+    answer: 'tym pokoju',
+    explanation:
+      'После w нужен miejscownik. Ten меняется на tym, а pokój имеет форму pokoju.',
+  },
+  {
+    lead: 'Na',
+    cue: 'ten / stół',
+    preposition: 'na',
+    answer: 'tym stole',
+    explanation:
+      'После na нужен miejscownik. Ten меняется на tym, а stół - на stole.',
+  },
+  {
+    lead: 'Przy',
+    cue: 'sąsiedni / płot',
+    preposition: 'przy',
+    answer: 'sąsiednim płocie',
+    explanation:
+      'После przy нужен miejscownik. Sąsiedni становится sąsiednim, а płot меняется на płocie.',
+  },
+  {
+    lead: 'Po',
+    cue: 'główny / deptak',
+    preposition: 'po',
+    answer: 'głównym deptaku',
+    explanation:
+      'После po нужен miejscownik. Deptak - мужской род: główny получает -ym, а deptak меняется на deptaku.',
+  },
+  {
+    lead: 'W',
+    cue: 'nasz / ogród',
+    preposition: 'w',
+    answer: 'naszym ogrodzie',
+    explanation:
+      'После w нужен miejscownik. Nasz меняется на naszym, а ogród - на ogrodzie.',
+  },
+  {
+    lead: 'O',
+    cue: 'moja / babcia',
+    preposition: 'o',
+    answer: 'mojej babci',
+    explanation:
+      'После o нужен miejscownik. Moja меняется на mojej, а babcia - на babci.',
+  },
+  {
+    lead: 'W',
+    cue: 'stara / piwnica',
+    preposition: 'w',
+    answer: 'starej piwnicy',
+    explanation:
+      'После w нужен miejscownik. Piwnica - женский род: stara становится starej, а piwnica меняется на piwnicy.',
+  },
+  {
+    lead: 'Na',
+    cue: 'wysoka / wieża',
+    preposition: 'na',
+    answer: 'wysokiej wieży',
+    explanation:
+      'После na нужен miejscownik. Wieża - женский род: wysoka становится wysokiej, а wieża меняется на wieży.',
+  },
+  {
+    lead: 'Przy',
+    cue: 'ciepły / kaloryfer',
+    preposition: 'przy',
+    answer: 'ciepłym kaloryferze',
+    explanation:
+      'После przy нужен miejscownik. Kaloryfer - мужской род: ciepły получает -ym, а kaloryfer меняется на kaloryferze.',
+  },
+  {
+    lead: 'Po',
+    cue: 'wąska / ścieżka',
+    preposition: 'po',
+    answer: 'wąskiej ścieżce',
+    explanation:
+      'После po нужен miejscownik. Ścieżka - женский род: wąska становится wąskiej, а ścieżka меняется на ścieżce.',
+  },
+  {
+    lead: 'W',
+    cue: 'ta / szkoła',
+    preposition: 'w',
+    answer: 'tej szkole',
+    explanation:
+      'После w нужен miejscownik. Ta меняется на tej, а szkoła - на szkole.',
+  },
+  {
+    lead: 'O',
+    cue: 'widziany / film',
+    preposition: 'o',
+    answer: 'widzianym filmie',
+    explanation:
+      'После o нужен miejscownik. Film - мужской род: widziany становится widzianym, а film меняется на filmie.',
+  },
+  {
+    lead: 'Na',
+    cue: 'płaski / dach',
+    preposition: 'na',
+    answer: 'płaskim dachu',
+    explanation:
+      'После na нужен miejscownik. Dach - мужской род: płaski становится płaskim, а dach меняется на dachu.',
+  },
+  {
+    lead: 'W',
+    cue: 'ten / sklep',
+    preposition: 'w',
+    answer: 'tym sklepie',
+    explanation:
+      'После w нужен miejscownik. Ten меняется на tym, а sklep - на sklepie.',
+  },
+  {
+    lead: 'Przy',
+    cue: 'wysoki / płot',
+    preposition: 'przy',
+    answer: 'wysokim płocie',
+    explanation:
+      'После przy нужен miejscownik. Wysoki становится wysokim, а płot меняется на płocie.',
+  },
+  {
+    lead: 'Po',
+    cue: 'szybki / autostrada',
+    preposition: 'po',
+    answer: 'szybkiej autostradzie',
+    explanation:
+      'После po нужен miejscownik. Autostrada - женский род, поэтому szybki становится szybkiej, а autostrada меняется на autostradzie.',
+  },
+  {
+    lead: 'O',
+    cue: 'wczorajszy / problem',
+    preposition: 'o',
+    answer: 'wczorajszym problemie',
+    explanation:
+      'После o нужен miejscownik. Problem - мужской род: wczorajszy становится wczorajszym, а problem меняется на problemie.',
+  },
 ].map((exercise, index) => ({ ...exercise, id: index + 1 }));
 
 const rules = [
@@ -732,7 +1132,7 @@ function App() {
           <header className="topbar">
             <div className="titleLockup">
               <p className="eyebrow">Polski przypadki</p>
-              <h1>Miejscownik: 50 упражнений</h1>
+              <h1>Miejscownik: {exercises.length} упражнений</h1>
               <p className="subtitle">
                 Тренируй формы после w, na, o и po: отвечай, разбирай ошибку, возвращайся к правилам.
               </p>
@@ -780,7 +1180,7 @@ function App() {
           </div>
 
           <div className="casePills" aria-label="Главные предлоги">
-            {['w + gdzie?', 'na + gdzie?', 'o + kim? o czym?', 'po + czym?'].map((item) => (
+            {['w + gdzie?', 'na + gdzie?', 'o + kim? o czym?', 'po + czym?', 'przy + kim? czym?'].map((item) => (
               <span key={item}>{item}</span>
             ))}
           </div>
