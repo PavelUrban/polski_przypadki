@@ -245,6 +245,35 @@ h1 {
   margin-bottom: 18px;
 }
 
+.modeSwitch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.modeButton {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--muted);
+  background: transparent;
+  font-weight: 900;
+}
+
+.modeButton.active {
+  color: #ffffff;
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 12px 28px rgba(23, 32, 39, 0.18);
+}
+
 .sentence {
   margin: 0 0 24px;
   font-size: 2.15rem;
@@ -284,6 +313,82 @@ h1 {
 .answerRow input:focus {
   outline: 3px solid rgba(15, 123, 114, 0.18);
   border-color: var(--teal);
+}
+
+.testBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.testBlock p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.choiceButton {
+  min-height: 86px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(238, 247, 244, 0.86)),
+    var(--paper);
+  font-size: 1.05rem;
+  font-weight: 950;
+  box-shadow: 0 14px 32px rgba(23, 32, 39, 0.08);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.choiceButton span {
+  color: var(--teal);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  font-weight: 950;
+}
+
+.choiceButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 18px 38px rgba(15, 123, 114, 0.16);
+}
+
+.choiceButton:disabled {
+  opacity: 1;
+}
+
+.choiceButton.correctChoice {
+  color: #ffffff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.choiceButton.correctChoice span {
+  color: #dff8f3;
+}
+
+.choiceButton.wrongChoice {
+  color: #ffffff;
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+.choiceButton.wrongChoice span {
+  color: #ffe1e6;
 }
 
 .feedback,

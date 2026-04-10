@@ -512,14 +512,123 @@ function getAcceptedAnswers(exercise) {
     .filter(Boolean);
 }
 
+function replaceEnding(word, replacements) {
+  const matched = replacements.find(([ending]) => word.endsWith(ending));
+  if (!matched) {
+    return word;
+  }
+
+  return `${word.slice(0, -matched[0].length)}${matched[1]}`;
+}
+
+function getAdjectiveVariants(word) {
+  return [
+    replaceEnding(word, [
+      ['ych', 'ym'],
+      ['ich', 'im'],
+      ['ej', 'ym'],
+      ['ym', 'ej'],
+      ['im', 'ej'],
+    ]),
+    replaceEnding(word, [
+      ['ych', 'ej'],
+      ['ich', 'ej'],
+      ['ej', 'ych'],
+      ['ym', 'ych'],
+      ['im', 'ich'],
+    ]),
+    replaceEnding(word, [
+      ['ych', 'e'],
+      ['ich', 'ie'],
+      ['ej', 'a'],
+      ['ym', 'y'],
+      ['im', 'i'],
+    ]),
+  ].filter((variant) => variant && variant !== word);
+}
+
+function getNounVariants(word) {
+  return [
+    replaceEnding(word, [
+      ['iach', 'ie'],
+      ['ach', 'ami'],
+      ['odzie', 'odu'],
+      ['ecie', 'ektu'],
+      ['oście', 'ostu'],
+      ['ści', 'ść'],
+      ['ie', 'u'],
+      ['u', 'ie'],
+      ['i', 'ą'],
+      ['y', 'ą'],
+    ]),
+    replaceEnding(word, [
+      ['iach', 'ia'],
+      ['ach', 'y'],
+      ['odzie', 'odzie'],
+      ['ecie', 'ekcie'],
+      ['oście', 'oście'],
+      ['ści', 'ściach'],
+      ['ie', 'em'],
+      ['u', 'em'],
+      ['i', 'ie'],
+      ['y', 'ie'],
+    ]),
+    replaceEnding(word, [
+      ['iach', 'iem'],
+      ['ach', 'om'],
+      ['odzie', 'odziech'],
+      ['ecie', 'ektach'],
+      ['oście', 'ostach'],
+      ['ści', 'ścią'],
+      ['ie', 'ach'],
+      ['u', 'ach'],
+      ['i', 'ach'],
+      ['y', 'ach'],
+    ]),
+  ].filter((variant) => variant && variant !== word);
+}
+
+function seededShuffle(items, seed) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapIndex = (seed * (index + 3) + index * 7) % (index + 1);
+    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+  }
+  return copy;
+}
+
+function getTestOptions(exercise) {
+  const [correctAdjective, ...nounParts] = exercise.answer.split(' ');
+  const correctNoun = nounParts.join(' ');
+  const adjectiveVariants = getAdjectiveVariants(correctAdjective);
+  const nounVariants = getNounVariants(correctNoun);
+  const candidates = new Set([exercise.answer]);
+
+  adjectiveVariants.forEach((adjective) => candidates.add(`${adjective} ${correctNoun}`));
+  nounVariants.forEach((noun) => candidates.add(`${correctAdjective} ${noun}`));
+  adjectiveVariants.forEach((adjective, index) => {
+    const noun = nounVariants[index % Math.max(nounVariants.length, 1)];
+    if (noun) {
+      candidates.add(`${adjective} ${noun}`);
+    }
+  });
+
+  const fallbackEndings = ['-ym / -u', '-ej / -ie', '-ych / -ach', '-im / -u', '-ej / -i'];
+  fallbackEndings.forEach((ending) => candidates.add(`${correctAdjective} ${correctNoun} (${ending})`));
+
+  return seededShuffle([...candidates].slice(0, 6), exercise.id);
+}
+
 function App() {
   const [progress, setProgress] = useState(loadProgress);
   const [draft, setDraft] = useState('');
   const [view, setView] = useState('practice');
+  const [answerMode, setAnswerMode] = useState('write');
 
   const safeIndex = Math.min(Math.max(progress.currentIndex, 0), exercises.length - 1);
   const exercise = exercises[safeIndex];
   const currentResult = progress.results[exercise.id];
+  const testOptions = useMemo(() => getTestOptions(exercise), [exercise]);
 
   const stats = useMemo(() => {
     const savedResults = Object.values(progress.results);
@@ -562,6 +671,24 @@ function App() {
         [exercise.id]: {
           userAnswer: draft.trim(),
           isCorrect,
+          answeredAt: new Date().toISOString(),
+        },
+      },
+    });
+  }
+
+  function handleTestChoice(option) {
+    if (currentResult) {
+      return;
+    }
+
+    updateProgress({
+      ...progress,
+      results: {
+        ...progress.results,
+        [exercise.id]: {
+          userAnswer: option,
+          isCorrect: normalizeAnswer(option) === normalizeAnswer(exercise.answer),
           answeredAt: new Date().toISOString(),
         },
       },
@@ -660,6 +787,23 @@ function App() {
 
           {view === 'practice' ? (
             <section className="exercisePanel">
+              <div className="modeSwitch" aria-label="Режим ответа">
+                <button
+                  className={answerMode === 'write' ? 'modeButton active' : 'modeButton'}
+                  type="button"
+                  onClick={() => setAnswerMode('write')}
+                >
+                  Письменно
+                </button>
+                <button
+                  className={answerMode === 'test' ? 'modeButton active' : 'modeButton'}
+                  type="button"
+                  onClick={() => setAnswerMode('test')}
+                >
+                  Тест: 6 вариантов
+                </button>
+              </div>
+
               <div className="exerciseHeader">
                 <span>Задание {exercise.id} из {exercises.length}</span>
                 <span>{exercise.preposition} + miejscownik</span>
@@ -670,23 +814,51 @@ function App() {
                 <span className="blank">__________</span>.
               </p>
 
-              <form onSubmit={handleSubmit} className="answerForm">
-                <label htmlFor="answer">Твой ответ</label>
-                <div className="answerRow">
-                  <input
-                    id="answer"
-                    type="text"
-                    value={currentResult ? currentResult.userAnswer : draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    placeholder="например: ciekawym projekcie"
-                    disabled={Boolean(currentResult)}
-                    autoComplete="off"
-                  />
-                  <button className="primaryButton" type="submit" disabled={Boolean(currentResult)}>
-                    Проверить
-                  </button>
+              {answerMode === 'write' ? (
+                <form onSubmit={handleSubmit} className="answerForm">
+                  <label htmlFor="answer">Твой ответ</label>
+                  <div className="answerRow">
+                    <input
+                      id="answer"
+                      type="text"
+                      value={currentResult ? currentResult.userAnswer : draft}
+                      onChange={(event) => setDraft(event.target.value)}
+                      placeholder="например: ciekawym projekcie"
+                      disabled={Boolean(currentResult)}
+                      autoComplete="off"
+                    />
+                    <button className="primaryButton" type="submit" disabled={Boolean(currentResult)}>
+                      Проверить
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="testBlock">
+                  <p>Выбери вариант с правильными окончаниями.</p>
+                  <div className="optionGrid">
+                    {testOptions.map((option) => {
+                      const isSelected = currentResult?.userAnswer === option;
+                      const isCorrect = normalizeAnswer(option) === normalizeAnswer(exercise.answer);
+                      let className = 'choiceButton';
+                      if (currentResult && isCorrect) className += ' correctChoice';
+                      if (currentResult && isSelected && !isCorrect) className += ' wrongChoice';
+
+                      return (
+                        <button
+                          key={option}
+                          className={className}
+                          type="button"
+                          onClick={() => handleTestChoice(option)}
+                          disabled={Boolean(currentResult)}
+                        >
+                          <span>окончания</span>
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </form>
+              )}
 
               {currentResult ? (
                 <div className={currentResult.isCorrect ? 'feedback correct' : 'feedback wrong'}>
